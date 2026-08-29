@@ -181,10 +181,60 @@ export class SingaporeWeatherClient {
   ) {}
 
   async getCurrentWeather(latitude: number, longitude: number): Promise<WeatherSnapshot> {
-    const forecastPayload = await this.fetchLatestForecastPayload().catch(() => null);
-    return forecastPayload
-      ? this.snapshotFromPayload(forecastPayload, latitude, longitude)
-      : this.emptyForecastSnapshot();
+    const null_reading = { value: null, timestamp: null };
+    const null_air = { psi: null, pm25: null, region: null, timestamp: null };
+    const null_24h = { low: null, high: null, periods: [] as ForecastPeriod[], timestamp: null };
+    const null_4d = { days: [] as DailyForecast[], timestamp: null };
+
+    const [
+      forecastPayload,
+      temperature,
+      humidity,
+      rainfall,
+      windSpeed,
+      windDirection,
+      uvIndex,
+      airQuality,
+      twentyFourHour,
+      fourDay,
+    ] = await Promise.all([
+      this.fetchLatestForecastPayload().catch(() => null),
+      this.fetchNearestReading('air-temperature', latitude, longitude).catch(() => null_reading),
+      this.fetchNearestReading('relative-humidity', latitude, longitude).catch(() => null_reading),
+      this.fetchNearestReading('rainfall', latitude, longitude).catch(() => null_reading),
+      this.fetchNearestReading('wind-speed', latitude, longitude).catch(() => null_reading),
+      this.fetchNearestReading('wind-direction', latitude, longitude).catch(() => null_reading),
+      this.fetchUvIndex().catch(() => null_reading),
+      this.fetchAirQuality(latitude, longitude).catch(() => null_air),
+      this.fetchTwentyFourHourForecast(latitude, longitude).catch(() => null_24h),
+      this.fetchFourDayForecast().catch(() => null_4d),
+    ]);
+
+    const base = (() => {
+      if (!forecastPayload) return this.emptyForecastSnapshot();
+      try {
+        return this.snapshotFromPayload(forecastPayload, latitude, longitude);
+      } catch {
+        return this.emptyForecastSnapshot();
+      }
+    })();
+
+    return {
+      ...base,
+      temperature_c: temperature.value,
+      humidity_percent: humidity.value,
+      rainfall_mm: rainfall.value,
+      wind_speed_knots: windSpeed.value,
+      wind_direction_degrees: windDirection.value,
+      uv_index: uvIndex.value,
+      psi_twenty_four_hourly: airQuality.psi,
+      pm25_one_hourly: airQuality.pm25,
+      air_quality_region: airQuality.region,
+      forecast_low_c: twentyFourHour.low,
+      forecast_high_c: twentyFourHour.high,
+      forecast_periods: twentyFourHour.periods,
+      daily_forecast: fourDay.days,
+    };
   }
 
   async fetchLatestForecastPayload(): Promise<ForecastPayload> {
