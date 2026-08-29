@@ -109,6 +109,10 @@ export async function deleteLocation(id: number): Promise<boolean> {
   return result !== undefined;
 }
 
+export function closeDatabase(): void {
+  sqlite.close();
+}
+
 export async function resetStore(): Promise<void> {
   await db.delete(locations).run();
   sqlite.prepare("DELETE FROM sqlite_sequence WHERE name = 'locations'").run();
