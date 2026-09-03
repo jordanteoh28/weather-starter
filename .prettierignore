@@ -1,0 +1,10 @@
+node_modules
+**/node_modules
+dist
+coverage
+backend/weather.db
+backend/weather.db-shm
+backend/weather.db-wal
+backend/logs
+frontend/dist
+frontend/.vite

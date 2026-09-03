@@ -15,7 +15,18 @@ const STORAGE_KEY = 'weather-theme';
 
 function readStoredTheme(): ThemeId {
   const stored = localStorage.getItem(STORAGE_KEY) as ThemeId | null;
-  const valid: ThemeId[] = ['apple', 'sakura', 'terminal', 'desert', 'snowbound', 'midnight', 'solar', 'typhoon', 'neon', 'linen'];
+  const valid: ThemeId[] = [
+    'apple',
+    'sakura',
+    'terminal',
+    'desert',
+    'snowbound',
+    'midnight',
+    'solar',
+    'typhoon',
+    'neon',
+    'linen',
+  ];
   return stored && valid.includes(stored) ? stored : 'apple';
 }
 

@@ -47,7 +47,10 @@ export function ThemeSelector() {
           {THEMES.map((theme) => (
             <button
               key={theme.id}
-              onClick={() => { setThemeId(theme.id); setOpen(false); }}
+              onClick={() => {
+                setThemeId(theme.id);
+                setOpen(false);
+              }}
               className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition hover:bg-white/15 ${
                 theme.id === themeId ? 'text-white' : 'text-white/70'
               }`}
@@ -59,7 +62,14 @@ export function ThemeSelector() {
               <span className="flex-1">{theme.label}</span>
               {theme.id === themeId && (
                 <svg className="h-3 w-3 text-white/70" viewBox="0 0 12 12" fill="currentColor">
-                  <path d="M1.5 6.5l3 3 6-6" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                  <path
+                    d="M1.5 6.5l3 3 6-6"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               )}
             </button>

@@ -14,9 +14,12 @@ const DEFAULT_ZOOM = 11;
 
 function buildPinIcon(loc: Location, isSelected: boolean): L.DivIcon {
   const area = loc.weather.area ?? `${loc.latitude.toFixed(2)}, ${loc.longitude.toFixed(2)}`;
-  const temp = loc.weather.temperature_c != null ? `${Math.round(loc.weather.temperature_c)}°` : '--';
+  const temp =
+    loc.weather.temperature_c != null ? `${Math.round(loc.weather.temperature_c)}°` : '--';
   const bg = isSelected ? 'rgba(255,255,255,0.28)' : 'rgba(15,20,30,0.72)';
-  const border = isSelected ? '1.5px solid rgba(255,255,255,0.75)' : '1px solid rgba(255,255,255,0.25)';
+  const border = isSelected
+    ? '1.5px solid rgba(255,255,255,0.75)'
+    : '1px solid rgba(255,255,255,0.25)';
   const stemOpacity = isSelected ? '0.75' : '0.40';
   const dotOpacity = isSelected ? '0.90' : '0.55';
   const fontSize = isSelected ? '12' : '11';
@@ -124,7 +127,11 @@ export function MapCard() {
 
       {isFullscreen &&
         createPortal(
-          <div style={{ position: 'fixed', inset: 0, zIndex: 9999 }} role="dialog" aria-label="Map fullscreen">
+          <div
+            style={{ position: 'fixed', inset: 0, zIndex: 9999 }}
+            role="dialog"
+            aria-label="Map fullscreen"
+          >
             <MapContainer
               center={SINGAPORE}
               zoom={DEFAULT_ZOOM}

@@ -51,7 +51,12 @@ export function SidebarCard({ location, isHome }: SidebarCardProps) {
         aria-label="Delete location"
         className="absolute right-2 top-2 z-10 flex h-5 w-5 items-center justify-center rounded-full text-white/40 transition hover:bg-white/20 hover:text-white/90"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="currentColor">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 12 12"
+          className="h-2.5 w-2.5"
+          fill="currentColor"
+        >
           <path d="M1.293 1.293a1 1 0 0 1 1.414 0L6 4.586l3.293-3.293a1 1 0 1 1 1.414 1.414L7.414 6l3.293 3.293a1 1 0 0 1-1.414 1.414L6 7.414l-3.293 3.293a1 1 0 0 1-1.414-1.414L4.586 6 1.293 2.707a1 1 0 0 1 0-1.414Z" />
         </svg>
       </button>
