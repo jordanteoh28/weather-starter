@@ -11,6 +11,8 @@ export default [
       '**/node_modules/**',
       '**/dist/**',
       '**/coverage/**',
+      'docs/.astro/**',
+      'docs/vendor/**',
       'backend/weather.db',
       'backend/weather.db-shm',
       'backend/weather.db-wal',
@@ -23,7 +25,7 @@ export default [
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ['backend/src/**/*.ts', 'scripts/**/*.mjs', '*.mjs', 'drizzle.config.ts'],
+    files: ['backend/src/**/*.ts', 'docs/scripts/**/*.mjs', 'scripts/**/*.mjs', '*.mjs', 'drizzle.config.ts'],
     languageOptions: {
       globals: {
         ...globals.node,

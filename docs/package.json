@@ -1,0 +1,16 @@
+{
+  "name": "weather-starter-docs",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 XDG_CONFIG_HOME=/private/tmp/weather-starter-astro node --experimental-strip-types ./scripts/astro.mjs dev --host 127.0.0.1",
+    "build": "node --experimental-strip-types ./scripts/astro.mjs build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 XDG_CONFIG_HOME=/private/tmp/weather-starter-astro node --experimental-strip-types ./scripts/astro.mjs preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.36.0",
+    "astro": "^5.14.0",
+    "astro-mermaid": "^2.1.0"
+  }
+}
